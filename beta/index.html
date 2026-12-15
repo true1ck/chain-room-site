@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Chain Room closed test: how to join, screenshots and what to try.">
+<title>Chain Room Beta</title>
+<style>
+  html{-webkit-text-size-adjust:100%} body{margin:0} img{max-width:100%} [hidden]{display:none!important}
+
+  /* Layout: one centered column like a phone store page. Banner, app header, facts row,
+     join actions, a snapping screenshot strip, then the text sections. */
+  :root {
+    --bg: #fff7e8;
+    --surface: #ffffff;
+    --fg: #3a2212;
+    --muted: #6b5543;
+    --line: #ecd9b8;
+    --accent: #2c8514;
+    --on-accent: #ffffff;
+    --leaf: #ffeccb;
+    --note-bg: #fff0d4;
+    --font-display: ui-rounded, "SF Pro Rounded", "Nunito", "Trebuchet MS", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+            --bg: #1d130c;
+      --surface: #2a1b11;
+      --fg: #fbefdc;
+      --muted: #d3bda2;
+      --line: #4a3322;
+      --accent: #86d94d;
+      --on-accent: #12240a;
+      --leaf: #3a2a1d;
+      --note-bg: #33231a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+          --bg: #1d130c;
+      --surface: #2a1b11;
+      --fg: #fbefdc;
+      --muted: #d3bda2;
+      --line: #4a3322;
+      --accent: #86d94d;
+      --on-accent: #12240a;
+      --leaf: #3a2a1d;
+      --note-bg: #33231a;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 56px;
+  }
+  .page { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  p { margin: 0; }
+
+  .banner { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--leaf); line-height: 0; }
+  .banner img { display: block; width: 100%; height: auto; }
+
+  .head { display: flex; gap: 16px; align-items: center; min-width: 0; }
+  .head img { width: 84px; height: 84px; border-radius: 20px; flex: none; border: 1px solid var(--line); background: var(--surface); }
+  .head > div { min-width: 0; }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .sub { color: var(--accent); font-weight: 600; font-size: 14px; margin-top: 4px; }
+  .tag { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+  .facts { list-style: none; margin: 0; padding: 14px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); text-align: center; }
+  .facts li { padding: 0 6px; border-left: 1px solid var(--line); min-width: 0; }
+  .facts li:first-child { border-left: 0; }
+  .facts b { display: block; font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .facts span { display: block; color: var(--muted); font-size: 12.5px; }
+
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 50px; padding: 12px 18px; border-radius: 26px; font-weight: 600; font-size: 16px;
+    text-decoration: none; border: 1.5px solid var(--accent); color: var(--accent); background: transparent;
+  }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn:focus-visible, .copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .state { font-size: 14px; color: var(--muted); }
+  .state strong { color: var(--fg); font-weight: 600; }
+
+  .strip {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 2px 12px;
+    margin-inline: -2px; -webkit-overflow-scrolling: touch;
+  }
+  .strip figure { margin: 0; flex: none; width: min(64vw, 280px); scroll-snap-align: start; }
+  .strip img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--leaf); }
+
+  .about { display: flex; flex-direction: column; gap: 12px; max-width: 65ch; }
+  .about ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .about li::marker { color: var(--accent); }
+  .about h3 { font-family: var(--font-display); font-size: 16px; margin: 8px 0 0; }
+
+  .note { background: var(--note-bg); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
+  .note b { font-family: var(--font-display); }
+
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 12px; max-width: 65ch; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .steps li::before {
+    content: counter(step); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; font-family: var(--font-display);
+  }
+
+  .share { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .share pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-body); font-size: 14.5px; line-height: 1.5; user-select: all; }
+  .copy {
+    align-self: flex-start; min-height: 44px; padding: 10px 18px; border-radius: 22px; border: 1.5px solid var(--accent);
+    background: transparent; color: var(--accent); font: 600 15px var(--font-body); cursor: pointer;
+  }
+  .small { color: var(--muted); font-size: 13.5px; }
+  .links { overflow-wrap: anywhere; }
+
+  @media (min-width: 640px) {
+    .actions { flex-direction: row; }
+    .actions .btn { flex: 1; }
+    .head img { width: 96px; height: 96px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .strip { scroll-behavior: auto; } }
+
+  /* Guided checklist: three steps, each ticks off; later steps stay muted until the one before is done. */
+  .check-head { display: flex; flex-direction: column; gap: 6px; }
+  .check-head p { color: var(--muted); font-size: 14.5px; margin: 0; }
+  .progress { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+  .check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; counter-reset: cs; }
+  .step { counter-increment: cs; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .step::before { content: counter(cs); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 700 15px var(--font-display); }
+  .step .body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .step h3 { margin: 0; font-family: var(--font-display); font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .step .btn { min-height: 48px; }
+  .tick { display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer; min-height: 44px; }
+  .tick input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+  .step.done { border-color: var(--accent); }
+  .step.done::before { content: "\2713"; }
+  .step.later { opacity: .62; }
+  .step.later .btn.primary { background: transparent; color: var(--accent); }
+  .back-prompt { background: var(--leaf); border: 1.5px solid var(--accent); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .back-prompt[hidden] { display: none; }
+  .step .back-prompt p { margin: 0; color: var(--fg); font-size: 15px; }
+  .back-prompt .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mini { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--on-accent); font: 600 15px var(--font-body); cursor: pointer; flex: 1 1 auto; }
+  .mini.ghost { background: transparent; color: var(--accent); }
+  .mini:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .step.pulse { animation: cr-pulse 1.6s ease-out 1; }
+  @keyframes cr-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--accent) 0%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .step.pulse { animation: none; } }
+  .textlink { color: var(--accent); font-weight: 600; display: inline-block; padding: 10px 0; min-height: 44px; }
+  .step p.newtab { font-size: 13.5px; margin-top: -4px; }
+  .step p.hint { background: var(--note-bg); color: var(--fg); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .foot { text-align: center; padding-top: 4px; }
+  .foot a { color: var(--accent); font-weight: 600; }
+  /* phone refinements: roomier tap targets, 2x2 facts on narrow phones, no oversized banner when a phone is turned sideways */
+  .foot a { display: inline-block; padding: 13px 6px; }
+  @media (max-width: 380px) {
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+    .facts li:nth-child(3) { border-left: 0; }
+    .facts li:nth-child(n+3) { padding-top: 12px; border-top: 1px solid var(--line); }
+    .facts li:nth-child(4) { border-left: 1px solid var(--line); }
+  }
+  @media (max-height: 480px) and (orientation: landscape) { .banner { display: none; } }
+  /* Screenshots: tap to enlarge, swipe inside the viewer */
+  .shot { all: unset; display: block; width: 100%; cursor: zoom-in; border-radius: 14px; }
+  .shot:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--leaf); }
+  .lb { position: fixed; inset: 0; z-index: 100; background: #080c09; display: flex; flex-direction: column; }
+  .lb[hidden] { display: none; }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; color: #fff; font: 600 15px var(--font-body);
+    padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); }
+  .lb-bar button { background: rgba(255, 255, 255, .16); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 28px; line-height: 1; cursor: pointer; }
+  .lb-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .lb-track::-webkit-scrollbar { display: none; }
+  .lb-slide { flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: center; display: grid; place-items: center; padding: 4px 12px max(16px, env(safe-area-inset-bottom, 0px)); }
+  .lb-slide img { max-width: 100%; max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); width: auto; height: auto; object-fit: contain; border-radius: 12px; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 64px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .16); color: #fff; font-size: 34px; cursor: pointer; }
+  .lb-prev { left: max(8px, env(safe-area-inset-left, 0px)); }
+  .lb-next { right: max(8px, env(safe-area-inset-right, 0px)); }
+  .lb button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  @media (hover: none) and (pointer: coarse) { .lb-nav { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .lb-track { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="banner"><img src="assets/feature.jpg" alt="Chain Room: 100 rooms, one clever idea. Two phone screens show gadgets and a red ball above a windmill meadow." width="1024" height="500"></div>
+
+  <header class="head">
+    <img src="assets/icon.png" alt="Chain Room app icon" width="96" height="96">
+    <div>
+      <h1>Chain Room</h1>
+      <p class="sub">Closed test build</p>
+      <p class="tag">Puzzle &middot; Physics puzzle with 100 handmade rooms</p>
+    </div>
+  </header>
+
+  <ul class="facts" aria-label="App facts">
+    <li><b>Puzzle</b><span>Category</span></li>
+    <li><b>13+</b><span>Audience</span></li>
+    <li><b>7.0+</b><span>Android</span></li>
+    <li><b>Beta</b><span>Closed test</span></li>
+  </ul>
+
+  <section class="check-wrap" aria-labelledby="check-h" style="display:flex;flex-direction:column;gap:14px">
+    <div class="check-head">
+      <h2 id="check-h">Join the beta in 3 steps</h2>
+      <p>Use the same Google account for every step. <b id="progress-text">0 of 3 done</b></p>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+    <ol class="check">
+      <li class="step" id="step-1">
+        <div class="body">
+          <h3>Join the tester group</h3>
+          <p>Open the group, sign in with the Google account you use in Google Play, and tap <b>Join group</b>. Nothing is installed yet.</p>
+          <p class="hint">Joined? The group page then says <b>No conversations yet</b> or shows a welcome note. That is normal and means you are in. The group opens in a <b>new tab</b>: close that tab (or tap Back) to return to this page.</p>
+          <a class="btn primary" id="join-group" href="https://groups.google.com/g/chain-room-testers" target="_blank" rel="noopener">1. Join the tester group</a>
+          <div class="back-prompt" id="back-1" hidden role="group" aria-label="Did you join the group?">
+            <p><b>Welcome back.</b> Did you tap <b>Join group</b>? If the group page showed &ldquo;No conversations yet&rdquo;, you are in.</p>
+            <div class="row">
+              <button type="button" class="mini" id="yes-1">Yes, I joined. Go to step 2</button>
+              <button type="button" class="mini ghost" id="no-1">Not yet</button>
+            </div>
+          </div>
+          <label class="tick"><input type="checkbox" id="chk-1"> I joined the group</label>
+        </div>
+      </li>
+      <li class="step later" id="step-2">
+        <div class="body">
+          <h3>Become a tester</h3>
+          <p>On your Android phone, open the test page and tap <b>Become a tester</b>. If it says you cannot join yet, wait a few hours after step 1 and try again.</p>
+          <a class="btn primary" id="join-beta" href="https://play.google.com/apps/testing/com.pandapath.chainroom" target="_blank" rel="noopener">2. Become a tester</a>
+          <p class="newtab">Opens in a new tab. Close it, or tap Back, to return here.</p>
+          <div class="back-prompt" id="back-2" hidden role="group" aria-label="Did you become a tester?">
+            <p><b>Welcome back.</b> Did the Google Play page say <b>You are a tester</b>? Then the next step is to install the game.</p>
+            <div class="row">
+              <button type="button" class="mini" id="yes-2">Yes, I am a tester. Go to step 3</button>
+              <button type="button" class="mini ghost" id="no-2">Not yet</button>
+            </div>
+          </div>
+          <label class="tick"><input type="checkbox" id="chk-2"> I tapped Become a tester</label>
+        </div>
+      </li>
+      <li class="step later" id="step-3">
+        <div class="body">
+          <h3>Install Chain Room</h3>
+          <p>On the Google Play page, tap the link to Chain Room, then <b>Install</b>. Once it has installed, tap <b>Open</b>. Please stay joined for about three weeks: Google counts testers who stay in the test for 14 days in a row.</p>
+          <a class="textlink" id="open-play" href="https://play.google.com/store/apps/details?id=com.pandapath.chainroom" target="_blank" rel="noopener">Open Chain Room in Google Play</a>
+          <label class="tick"><input type="checkbox" id="chk-3"> I installed Chain Room</label>
+        </div>
+      </li>
+    </ol>
+    <p class="state"><strong>Status on 15 Dec 2026.</strong> The tester group is open. Step 2 starts working once Google has approved the first test release, which is still being prepared. If step 2 says the test is not available yet, join the group now and come back later.</p>
+  </section>
+
+  <section aria-labelledby="shots-h" style="display:flex;flex-direction:column;gap:12px">
+    <h2 id="shots-h">See Chain Room in action</h2>
+    <p class="small">Tap a screenshot to enlarge it, then swipe for the next one.</p>
+    <div class="strip" aria-label="Game screenshots, scroll sideways">
+      <figure><button type="button" class="shot" data-i="0" aria-label="Enlarge screenshot 1 of 8: Home: tap Play to start"><img src="assets/shot-01.jpg" alt="Chain Room screenshot: home screen" loading="lazy" width="810" height="1440"></button></figure>
+      <figure><button type="button" class="shot" data-i="1" aria-label="Enlarge screenshot 2 of 8: Room 1: the ball hangs, the box waits"><img src="assets/shot-02.jpg" alt="Chain Room screenshot: first room" loading="lazy" width="810" height="1440"></button></figure>
+      <figure><button type="button" class="shot" data-i="2" aria-label="Enlarge screenshot 3 of 8: Drag a gadget onto the board"><img src="assets/shot-03.jpg" alt="Chain Room screenshot: a gadget placed on the board" loading="lazy" width="810" height="1440"></button></figure>
+      <figure><button type="button" class="shot" data-i="3" aria-label="Enlarge screenshot 4 of 8: Drop the ball and watch it go"><img src="assets/shot-04.jpg" alt="Chain Room screenshot: the ball dropping" loading="lazy" width="810" height="1440"></button></figure>
+      <figure><button type="button" class="shot" data-i="4" aria-label="Enlarge screenshot 5 of 8: Hold it in the box for three seconds"><img src="assets/shot-05.jpg" alt="Chain Room screenshot: a room won" loading="lazy" width="810" height="1440"></button></figure>
+      <figure><button type="button" class="shot" data-i="5" aria-label="Enlarge screenshot 6 of 8: Portal Hall: portals bend the path"><img src="assets/shot-06.jpg" alt="Chain Room screenshot: Portal Hall" loading="lazy" width="810" height="1440"></button></figure>
+      <figure><button type="button" class="shot" data-i="6" aria-label="Enlarge screenshot 7 of 8: Magnet Mill: magnets pull the ball"><img src="assets/shot-07.jpg" alt="Chain Room screenshot: Magnet Mill" loading="lazy" width="810" height="1440"></button></figure>
+      <figure><button type="button" class="shot" data-i="7" aria-label="Enlarge screenshot 8 of 8: Spike Gauntlet: keep clear of the spikes"><img src="assets/shot-08.jpg" alt="Chain Room screenshot: Spike Gauntlet" loading="lazy" width="810" height="1440"></button></figure>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">About this game</h2>
+    <p>Chain Room is a cosy physics puzzle about one clever idea at a time. A little red ball hangs at the top of every room and a box waits below. In between, you are the inventor: drag ramps, springs, bouncers, fans, belts and magnets onto the board, then drop the ball and watch your chain reaction play out. Land the ball in the box and keep it there for three whole seconds.</p>
+    <h3>What you can do</h3>
+    <ul>
+      <li><b>Play 100 handmade rooms</b> in five workshops: The Sunny Workshop, Conveyor Yard, Portal Hall, Magnet Mill and Spike Gauntlet.</li>
+      <li><b>Climb a steady difficulty ramp</b>, from gentle first nudges to real brain teasers.</li>
+      <li><b>Earn up to three stars</b> in every room by solving it with the fewest gadgets.</li>
+      <li><b>Get unstuck.</b> A hint and a worked example are there when you need them.</li>
+      <li><b>Challenge a friend.</b> Share a link with your score and see who does it with fewer gadgets and in less time.</li>
+      <li><b>Watch replays</b> of your runs.</li>
+      <li><b>Play offline.</b> No account is needed, and your progress is saved on your phone.</li>
+    </ul>
+    <h3>Ads in this test</h3>
+    <p>This test build shows Google test ads so we can check that they work. They are labelled <i>Test Ad</i>. Please tell us if an ad covers a button, appears at a bad moment or feels too frequent.</p>
+    <p class="small">This page uses no cookies, no analytics and no third-party fonts or scripts. Read the <a href="../privacy.html" style="color:var(--accent)">privacy policy</a>.</p>
+  </section>
+
+  <section aria-labelledby="try-h" class="about">
+    <h2 id="try-h">What we would like you to try</h2>
+    <ul>
+      <li>Play the first ten rooms. Tell us if anything feels too easy, too hard or confusing.</li>
+      <li>Try a room in each workshop you can reach.</li>
+      <li>Use a hint once, and tell us whether it helped.</li>
+      <li>Send a friend challenge to another tester and check the link opens the right room.</li>
+      <li>Turn on larger text, high contrast or left-handed controls in Settings and see if anything breaks.</li>
+    </ul>
+  </section>
+
+  <section class="note" aria-labelledby="test-h">
+    <b id="test-h">What you will see while this is a test</b>
+    <p>Until Google has fully reviewed the listing, the Play page may show a plain Android icon, an unreviewed name or a warning that this is an unverified test build. That is normal for a closed test, and the real name, icon and screenshots appear after approval.</p>
+  </section>
+
+  <section class="share" aria-labelledby="share-h">
+    <h2 id="share-h">Message for your testers</h2>
+    <pre id="msg">Join the Chain Room closed beta in two steps.
+1) Join the group with the Google account you use in Google Play: https://groups.google.com/g/chain-room-testers
+2) Then on your Android phone open https://play.google.com/apps/testing/com.pandapath.chainroom, tap "Become a tester", then install the game from the link on that page. If it says you cannot join yet, wait a few hours after joining the group and try again. Please stay joined for about three weeks and tell me anything that looks wrong.</pre>
+    <button class="copy" id="copy-msg" type="button">Copy message</button>
+    <p class="small" id="copy-state" role="status"></p>
+    <p class="small links">Tester group link: https://groups.google.com/g/chain-room-testers<br>Closed test link: https://play.google.com/apps/testing/com.pandapath.chainroom</p>
+  </section>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Chain Room screenshots">
+  <div class="lb-bar"><span id="lb-count" aria-live="polite">1 / 8</span><button type="button" id="lb-close" aria-label="Close screenshots">&times;</button></div>
+  <div class="lb-track" id="lb-track">
+    <div class="lb-slide"><img src="assets/shot-01.jpg" alt="Chain Room screenshot: home screen" loading="lazy"></div>
+    <div class="lb-slide"><img src="assets/shot-02.jpg" alt="Chain Room screenshot: first room" loading="lazy"></div>
+    <div class="lb-slide"><img src="assets/shot-03.jpg" alt="Chain Room screenshot: a gadget placed on the board" loading="lazy"></div>
+    <div class="lb-slide"><img src="assets/shot-04.jpg" alt="Chain Room screenshot: the ball dropping" loading="lazy"></div>
+    <div class="lb-slide"><img src="assets/shot-05.jpg" alt="Chain Room screenshot: a room won" loading="lazy"></div>
+    <div class="lb-slide"><img src="assets/shot-06.jpg" alt="Chain Room screenshot: Portal Hall" loading="lazy"></div>
+    <div class="lb-slide"><img src="assets/shot-07.jpg" alt="Chain Room screenshot: Magnet Mill" loading="lazy"></div>
+    <div class="lb-slide"><img src="assets/shot-08.jpg" alt="Chain Room screenshot: Spike Gauntlet" loading="lazy"></div>
+  </div>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous screenshot">&#8249;</button>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next screenshot">&#8250;</button>
+</div>
+
+<script>
+  (function () {
+    var lb = document.getElementById('lb'), track = document.getElementById('lb-track'), count = document.getElementById('lb-count');
+    var close = document.getElementById('lb-close'), prev = document.getElementById('lb-prev'), next = document.getElementById('lb-next');
+    var shots = [].slice.call(document.querySelectorAll('.shot')), n = shots.length, idx = 0, last = null, raf = 0;
+    function w() { return track.clientWidth || 1; }
+    function go(i, smooth) { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * w(), behavior: smooth ? 'smooth' : 'auto' }); }
+    function update() { idx = Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / w()))); count.textContent = (idx + 1) + ' / ' + n; }
+    function open(i) { last = document.activeElement; lb.hidden = false; document.body.style.overflow = 'hidden'; go(i, false); update(); close.focus(); }
+    function shut() { lb.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
+    shots.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
+    close.addEventListener('click', shut);
+    prev.addEventListener('click', function () { go(idx - 1, true); });
+    next.addEventListener('click', function () { go(idx + 1, true); });
+    track.addEventListener('scroll', function () { if (raf) return; raf = setTimeout(function () { raf = 0; update(); }, 40); });
+    track.addEventListener('click', function (e) { if (e.target.classList.contains('lb-slide')) shut(); });
+    window.addEventListener('resize', function () { if (!lb.hidden) go(idx, false); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') shut();
+      else if (e.key === 'ArrowRight') go(idx + 1, true);
+      else if (e.key === 'ArrowLeft') go(idx - 1, true);
+      else if (e.key === 'Tab') {
+        var f = [close, prev, next].filter(function (x) { return x.offsetParent !== null; });
+        if (!f.length) return;
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var KEY = 'cr-beta-steps-v1', ids = ['chk-1', 'chk-2', 'chk-3'], st = {};
+    try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    function render() {
+      var done = 0;
+      ids.forEach(function (id, i) {
+        var c = document.getElementById(id), step = document.getElementById('step-' + (i + 1));
+        c.checked = !!st[id];
+        if (c.checked) done++;
+        step.classList.toggle('done', c.checked);
+        var prevDone = i === 0 ? true : !!st[ids[i - 1]];
+        step.classList.toggle('later', !prevDone && !c.checked);
+      });
+      document.getElementById('progress-text').textContent = done === 3 ? 'All done. Thank you for testing Chain Room.' : done + ' of 3 done';
+      document.getElementById('progress-bar').style.width = (done / 3 * 100) + '%';
+    }
+    ids.forEach(function (id) {
+      document.getElementById(id).addEventListener('change', function (e) { st[id] = e.target.checked; save(); render(); });
+    });
+    render();
+
+    /* Return flow: remember that a join button was tapped; when the visitor comes back to this tab, ask once and move them on. */
+    var cfg = [
+      { btn: 'join-group', chk: 'chk-1', key: 'cr-s1-opened', prompt: 'back-1', yes: 'yes-1', no: 'no-1', next: 'step-2' },
+      { btn: 'join-beta',  chk: 'chk-2', key: 'cr-s2-opened', prompt: 'back-2', yes: 'yes-2', no: 'no-2', next: 'step-3' }
+    ];
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function put(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+    function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    function show(el) { try { el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { el.scrollIntoView(); } }
+    var shownOnce = {};
+    function checkReturn() {
+      var shown = false;
+      cfg.forEach(function (c) {
+        var box = document.getElementById(c.prompt);
+        var opened = get(c.key);
+        var ticked = !!st[c.chk];
+        if (opened && !ticked) {
+          box.hidden = false;
+          if (!shown && !shownOnce[c.key]) { shownOnce[c.key] = 1; show(box); shown = true; }
+        } else box.hidden = true;
+      });
+      return shown;
+    }
+    cfg.forEach(function (c) {
+      document.getElementById(c.btn).addEventListener('click', function () { put(c.key, String(Date.now())); });
+      document.getElementById(c.yes).addEventListener('click', function () {
+        st[c.chk] = true; save(); put(c.key, null); render();
+        document.getElementById(c.prompt).hidden = true;
+        var nx = document.getElementById(c.next);
+        show(nx);
+        nx.classList.remove('pulse'); void nx.offsetWidth; nx.classList.add('pulse');
+      });
+      document.getElementById(c.no).addEventListener('click', function () { put(c.key, null); document.getElementById(c.prompt).hidden = true; });
+      document.getElementById(c.chk).addEventListener('change', function (e) { if (e.target.checked) put(c.key, null); checkReturn(); });
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { cfg.forEach(function (c) { delete shownOnce[c.key]; }); checkReturn(); } });
+    window.addEventListener('pageshow', function () { cfg.forEach(function (c) { delete shownOnce[c.key]; }); checkReturn(); });
+    window.addEventListener('focus', function () { checkReturn(); });
+    /* Opening the page again later: go to the first step still to do. */
+    setTimeout(function () {
+      if (location.hash) return;
+      if (checkReturn()) return;
+      var done = ids.filter(function (id) { return st[id]; }).length;
+      if (done > 0 && done < 3) {
+        var first = ids.findIndex(function (id) { return !st[id]; });
+        var el = document.getElementById('step-' + (first + 1));
+        if (el) show(el);
+      }
+    }, 350);
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.getElementById('copy-msg');
+    var msg = document.getElementById('msg');
+    var state = document.getElementById('copy-state');
+    function selectText() {
+      var r = document.createRange();
+      r.selectNodeContents(msg);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    }
+    btn.addEventListener('click', function () {
+      var text = msg.textContent;
+      var done = function () { state.textContent = 'Copied. Paste it into your chat with the testers.'; };
+      var fail = function () { selectText(); state.textContent = 'Press and hold, then copy the selected text.'; };
+      try {
+        navigator.clipboard.writeText(text).then(done, fail);
+      } catch (e) { fail(); }
+    });
+  })();
+</script>
+</body>
+</html>

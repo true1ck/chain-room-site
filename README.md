@@ -1,9 +1,10 @@
-# Chain Room: public pages
+# Chain Room: public site
 
-Static pages for the Chain Room game by PandaPath:
+Served at https://chainroom.pandapath.in (GitHub Pages).
 
-- `privacy.html` privacy policy
-- `delete-account.html` how to ask for data or account deletion
-- `about.html` about the game
+- `index.html` + `assets/` the Chain Room web game (a build of the game; friend challenge links open here)
+- `about.html`, `privacy.html`, `delete-account.html` the public pages
+- `beta/` the closed-test sign-up page
+- `app-ads.txt` AdMob app verification
 
 Questions: contactpanda@pandapath.in

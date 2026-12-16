@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pandapath.chainroom",
+      "sha256_cert_fingerprints": [
+        "7C:00:08:96:85:B2:9A:1F:67:E2:36:85:A7:A0:C2:BD:80:1C:A2:0A:E7:57:7C:97:92:17:A8:09:71:4C:1C:06"
+      ]
+    }
+  }
+]

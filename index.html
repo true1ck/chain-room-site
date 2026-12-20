@@ -17,9 +17,12 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Chain Room · A Little Bounce</title>
     <style>
-      html, body { margin: 0; height: 100%; background: #4a2510; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #4a2510 radial-gradient(circle at 50% 28%, #8a4d24 0%, #4a2510 45%, #1f0e05 100%) fixed; }
+      /* The stage: every screen is drawn on one fixed-shape stage (a 390-wide board column; bars and pictures run to the screen's edges) that is scaled to fit the device (apps/game/src/stage.ts). */
+      #stage { position: fixed; left: 0; top: 0; width: var(--stage-w, 390px); height: var(--stage-h, 100dvh); overflow: hidden; transform: translate(var(--stage-x, 0px), var(--stage-y, 0px)) scale(var(--stage-k, 1)); transform-origin: 0 0; container: stage / size; box-shadow: 0 0 60px rgba(0, 0, 0, 0.45); }
+      #app { position: absolute; inset: 0; }
       /* Loading screen: plain HTML and CSS so it shows at once, before any script has arrived. */
-      .boot { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(env(safe-area-inset-top, 0px) + 8dvh); box-sizing: border-box; gap: 14px; height: 100vh; height: 100dvh; width: 100%; max-width: 460px; margin: 0 auto; color: #fff; background: linear-gradient(#2a8fe6 0%, #6cc4fb 46%, #bfe8ff 62%); font-family: "Arial Rounded MT Bold", system-ui, sans-serif; text-align: center; }
+      .boot { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(var(--sat, env(safe-area-inset-top, 0px)) + 62px); box-sizing: border-box; gap: 14px; height: 100%; width: 100%; color: #fff; background: linear-gradient(#2a8fe6 0%, #6cc4fb 46%, #bfe8ff 62%); font-family: "Arial Rounded MT Bold", system-ui, sans-serif; text-align: center; }
       .boot > * { position: relative; z-index: 2; }
       .boot .boot-hills { position: absolute; z-index: 1; left: -10%; right: -10%; bottom: 0; height: 24%; background: radial-gradient(75% 100% at 14% 100%, #63bd4d 0 62%, transparent 63%), radial-gradient(80% 120% at 90% 100%, #3f9d35 0 58%, transparent 59%), linear-gradient(transparent 52%, #3f9d35 52%, #2f7a2a); }
       .boot .boot-cloud { position: absolute; z-index: 1; width: 120px; height: 38px; border-radius: 40px; background: #fff; opacity: 0.9; box-shadow: 34px -14px 0 -4px #fff, 68px -2px 0 -8px #fff; animation: boot-drift 26s linear infinite; }
@@ -44,7 +47,7 @@
       .boot .boot-face-happy { opacity: 0; animation: boot-happy 1.3s linear infinite; }
       .boot .boot-shadow { position: absolute; left: 50%; bottom: 0; width: 120px; height: 16px; margin-left: -60px; border-radius: 50%; background: rgba(40, 20, 0, 0.38); animation: boot-shadow 1.3s linear infinite; }
       .boot .boot-say { font-size: 18px; letter-spacing: 0.4px; color: #5a2d0c; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75); }
-      .boot .boot-links { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); font-size: 14px; text-shadow: 0 2px 0 #1b4d1b; }
+      .boot .boot-links { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 18px); font-size: 14px; text-shadow: 0 2px 0 #1b4d1b; }
       .boot .boot-links a { color: #fff; }
       .boot .boot-tips { position: relative; height: 44px; width: 100%; margin: 0; }
       .boot .boot-tips span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1.25; color: #4a2a10; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 6px rgba(255, 255, 255, 0.6); opacity: 0; animation: boot-tip 12s infinite; }
@@ -64,11 +67,27 @@
       @keyframes boot-spin { to { transform: rotate(360deg); } }
       @media (prefers-reduced-motion: reduce) { .boot *, .boot *::before, .boot *::after { animation: none !important; } .boot .boot-tips span:first-child { opacity: 1; } .boot .boot-fly { transform: translateY(-40px); } }
     </style>
-    <script type="module" crossorigin src="./assets/index-Ddtbq_aD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B-6-lyd1.css">
+    <script>
+      // The stage, before anything else loads, so the loading screen is already on it. The same formula as
+      // apps/game/src/stage-layout.ts without safe areas (tests/stage-layout.test.ts keeps the two equal).
+      (function () {
+        var w = innerWidth, h = innerHeight, d = document.documentElement.style;
+        var k = Math.floor(Math.max(0.1, Math.min(w / 390, h / 900, 1.5)) * 1e4) / 1e4;
+        var H = Math.min(h / k, 1050);
+        var W = Math.floor(Math.min(w <= 600 || w < h * 0.9 ? 720 : 1800, Math.max(390, w / k)) * 100) / 100;
+        d.setProperty("--stage-k", String(k));
+        d.setProperty("--stage-w", W + "px");
+        d.setProperty("--stage-h", Math.round(H * 100) / 100 + "px");
+        d.setProperty("--stage-x", Math.round((w - W * k) / 2) + "px");
+        d.setProperty("--stage-y", Math.round((h - H * k) / 2) + "px");
+        d.setProperty("--stage-vw", Math.round(W * k) + "px");
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-JfEL0Gl8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DvQPr0-s.css">
   </head>
   <body>
-    <div id="app">
+    <div id="stage"><div id="app">
       <div class="boot" role="status" aria-live="polite">
         <span class="boot-cloud c1" aria-hidden="true"></span>
         <span class="boot-cloud c2" aria-hidden="true"></span>
@@ -90,6 +109,13 @@
           <span>Every workshop has its own gadgets, scenery and music.</span>
         </p>
         <p class="boot-links"><a href="./about.html">About</a> · <a href="./privacy.html">Privacy</a></p>
+      </div>
+    </div></div>
+    <div id="stage-rotate" role="alert" aria-live="assertive">
+      <div class="rotate-card">
+        <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M20 38h8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M40 16a14 14 0 0 1 0 16M43 32l-3 4-4-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>A little more room to bounce</b>
+        <span>Turn your device upright, or make the window taller, to play.</span>
       </div>
     </div>
     <div id="toast" role="status" aria-live="polite"></div>

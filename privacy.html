@@ -62,10 +62,10 @@ th{background:#fbe0ac}
 
 
 <h1>Privacy policy</h1>
-<p class="updated">Last updated 13 December 2026</p>
+<p class="updated">Last updated 21 December 2026</p>
 <p class="lead">Plain words about what Chain Room does with your information.</p>
 
-<div class="short"><h2>The short version</h2><ul><li>You can play Chain Room without an account. As a guest, your progress stays on your device.</li><li>This version has no accounts and no cloud save.</li><li>We do not sell your personal information.</li><li>We do not use analytics or tracking of our own.</li><li>Ads come from Google, and only after you say yes. You can turn them off in Settings at any time.</li></ul></div>
+<div class="short"><h2>The short version</h2><ul><li>You can play Chain Room without an account. As a guest, your progress stays on your device.</li><li>If you sign in with Google, we store your progress, settings and best runs in Google's cloud database (Firebase) so you can continue on another device.</li><li>If you tap Send to the leaderboard on the Puzzle of the Day, your display name, score, time and the gadgets you placed go on a public leaderboard that anyone can read. Nothing is sent unless you tap it.</li><li>We do not sell your personal information.</li><li>We do not use analytics or tracking of our own.</li><li>Ads come from Google, and only after you say yes. You can turn them off in Settings at any time.</li><li>You can ask us to delete your account at any time: see <a href="./delete-account.html">Delete your account or data</a>.</li></ul></div>
 
 <h2>1. Who we are</h2>
 <p>Chain Room is run by <b>PandaPath</b> ("we", "us"). You can reach us at <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a>.</p>
@@ -73,8 +73,26 @@ th{background:#fbe0ac}
 <h2>2. What stays on your device</h2>
 <p>The game stores these on your device only: your progress and stars, your replays and history, your settings, a random installation ID, your ad choice, and an offline copy of the game so it works without a connection. The game itself sets no cookies. You can remove all of it by uninstalling the app or clearing this site's data in your browser.</p>
 
-<h2>3. Accounts</h2>
-<p>This version of Chain Room has no sign-in and no cloud save, so we hold no personal information about you on our servers.</p>
+<h2>3. If you sign in</h2>
+<p>Signing in is optional. When you use Sign in with Google, the sign-in itself is handled by Google (Firebase Authentication). We never see your Google password.</p>
+<h3>What is stored, and where</h3>
+<ul>
+<li><b>Your sign-in record</b> at Google Firebase Authentication: an account ID, and the email address and name from your Google account, and when the account was created.</li>
+<li><b>Your cloud save</b> in Google's Cloud Firestore database, in one document that only your account can read or change: your best finished run of each room (the level, how many gadgets you used, stars, time, the recorded replay and whether a hint example was used), your game settings and the display name you chose in the game.</li>
+</ul>
+<h3>Why, and on what basis</h3>
+<ul>
+<li>To give you the sign-in and the backup you asked for, so your progress follows you to another device. In the EU and UK the basis is performing our agreement with you.</li>
+</ul>
+<h3>The Puzzle of the Day leaderboard (public)</h3>
+<p>Playing the Puzzle of the Day, keeping your daily streak and using its hint need no account, and your streak is kept in your save. Only if you sign in and tap the <b>Send to the leaderboard</b> button on the result screen, we store one entry for that day in Google's Cloud Firestore database: your display name, your score, how many gadgets you used, your solving time, the arena height you played at, the gadgets you placed with their positions, and the date. Your account ID is part of the entry's address.</p>
+<ul>
+<li><b>It is public.</b> Anyone, signed in or not, can read the entries of past days. During the current day only signed-in players who have already sent their own score can read the board, because the placed gadgets are the solution.</li>
+<li><b>It is final.</b> One entry per player per day. You cannot change or delete it in the game. To have your entries removed, write to <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a> with the subject <b>Remove my leaderboard entries</b>, from the email address of your account, and we delete them within 30 days.</li>
+<li>Pick a display name you are happy to show to everybody. A run that used the hint is never sent.</li>
+<li>The basis is your request to take part in the leaderboard (you tap Send to the leaderboard), and our legitimate interest in running a fair daily board.</li>
+</ul>
+<p>We do not run a server of our own for accounts. Google, as our provider, may keep ordinary technical logs for security and to run its services. We do not check your runs on a server, so the stars in your cloud save are the ones your game reported.</p>
 
 <h2>4. Analytics</h2>
 <p>We do not collect analytics about how you play. If we ever start, we will update this policy first and ask for your consent before anything is sent.</p>
@@ -99,7 +117,7 @@ th{background:#fbe0ac}
 
 <h2>7. Who else handles data</h2>
 <ul>
-
+<li><b>Google (Firebase Authentication and Cloud Firestore)</b>: sign-in and storing your cloud save.</li>
 <li><b>Our hosting provider</b>: it serves the game's files and, like any web host, may keep ordinary technical logs such as IP address and time.</li>
 <li><b>Google AdSense and AdMob</b>: advertising, as described in section 5.</li>
 <li><b>The app stores</b> (Apple App Store, Google Play): they tell us about downloads under their own policies.</li>
@@ -109,20 +127,20 @@ th{background:#fbe0ac}
 <h2>8. How long we keep data</h2>
 <ul>
 <li><b>On your device:</b> until you remove it.</li>
-
+<li><b>Cloud save:</b> until you delete it in the game (Delete my cloud save) or ask us to delete your account. Backups at Google may hold a copy for a short time more, until they expire.</li><li><b>Sign-in record:</b> until you ask us to delete your account.</li>
 <li><b>Technical logs:</b> only as long as needed for security and to fix problems.</li>
 </ul>
 
 <h2>9. Your rights</h2>
 <p>Depending on where you live (for example the EU, the UK and several US states), you may have the right to: know what we hold about you; get a copy; correct it; delete it; limit or object to some uses; take your data to another service; and withdraw a consent you gave, at any time.</p>
-<p>To use any of these, write to <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a>. We may need to confirm that the request comes from you. We do not charge for this, and we will not treat you differently for using your rights.</p>
+<p>To use any of these, write to <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a> or follow <a href="./delete-account.html">Delete your account or data</a>. We may need to confirm that the request comes from you. We do not charge for this, and we will not treat you differently for using your rights.</p>
 <p>If you think we have handled your data wrongly, you can complain to your local data protection authority.</p>
 
 <h2>10. Children</h2>
 <p>Chain Room is for a general audience and is not directed to children under 13 (or under the age set by local law, which is 16 in parts of the EU). You do not need an account to play, and we do not knowingly collect personal information from children. If you believe a child has given us personal information, write to <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a> and we will delete it.</p>
 
 <h2>11. Security</h2>
-<p>Your progress and settings stay on your device, and we hold no account data about you. Anything the game sends over the internet, such as ad requests to Google, uses encrypted connections (HTTPS). No system is perfectly secure.</p>
+<p>We use encrypted connections (HTTPS), and the database rules let only you read, change or delete your own cloud save. No system is perfectly secure, so please use a strong password with your Google account.</p>
 
 <h2>12. Changes</h2>
 <p>If we change this policy in a way that matters, we will update the date above and, where the law requires it, tell you in the game before the change applies.</p>

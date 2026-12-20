@@ -18,24 +18,77 @@
     <title>Chain Room · A Little Bounce</title>
     <style>
       html, body { margin: 0; height: 100%; background: #4a2510; }
-      .boot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; height: 100vh; width: 100%; max-width: 460px; margin: 0 auto; color: #fff; background: linear-gradient(#2f9ff0, #8bd6ff 60%, #82cb53 60.2%, #4fa83a); font-family: "Arial Rounded MT Bold", system-ui, sans-serif; }
-      .boot i { width: 92px; height: 92px; border-radius: 50%; border: 5px solid #6e0a28; background: radial-gradient(circle at 34% 28%, #ffc8b2, #ff7f6c 28%, #ee3b58 66%, #a30e38); animation: boot 0.8s ease-in-out infinite alternate; }
-      .boot strong { font-size: 34px; text-shadow: 0 3px 0 #4a1d08; }
-      .boot p { margin: 0; font-size: 15px; text-shadow: 0 2px 0 #1e5a1e; }
-      .boot .boot-links { font-size: 13px; opacity: 0.9; }
+      /* Loading screen: plain HTML and CSS so it shows at once, before any script has arrived. */
+      .boot { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(env(safe-area-inset-top, 0px) + 8dvh); box-sizing: border-box; gap: 14px; height: 100vh; height: 100dvh; width: 100%; max-width: 460px; margin: 0 auto; color: #fff; background: linear-gradient(#2a8fe6 0%, #6cc4fb 46%, #bfe8ff 62%); font-family: "Arial Rounded MT Bold", system-ui, sans-serif; text-align: center; }
+      .boot > * { position: relative; z-index: 2; }
+      .boot .boot-hills { position: absolute; z-index: 1; left: -10%; right: -10%; bottom: 0; height: 24%; background: radial-gradient(75% 100% at 14% 100%, #63bd4d 0 62%, transparent 63%), radial-gradient(80% 120% at 90% 100%, #3f9d35 0 58%, transparent 59%), linear-gradient(transparent 52%, #3f9d35 52%, #2f7a2a); }
+      .boot .boot-cloud { position: absolute; z-index: 1; width: 120px; height: 38px; border-radius: 40px; background: #fff; opacity: 0.9; box-shadow: 34px -14px 0 -4px #fff, 68px -2px 0 -8px #fff; animation: boot-drift 26s linear infinite; }
+      .boot .boot-cloud.c1 { top: 9%; left: -30%; }
+      .boot .boot-cloud.c2 { top: 22%; left: -60%; animation-duration: 38s; animation-delay: -12s; transform: scale(0.7); }
+      .boot .boot-cloud.c3 { top: 33%; left: -45%; animation-duration: 32s; animation-delay: -22s; transform: scale(0.5); opacity: 0.75; }
+      .boot .boot-gear { position: absolute; z-index: 1; border-radius: 50%; border: 10px dashed rgba(255, 255, 255, 0.28); animation: boot-spin 14s linear infinite; }
+      .boot .boot-gear.g1 { width: 130px; height: 130px; right: -34px; top: 14%; }
+      .boot .boot-gear.g2 { width: 90px; height: 90px; left: -26px; top: 46%; animation-direction: reverse; animation-duration: 10s; }
+      .boot .boot-sign { padding: 12px 26px 14px; border-radius: 22px; border: 5px solid #5a2d0c; background: linear-gradient(#d9954a, #b8691f); box-shadow: 0 6px 0 #5a2d0c, 0 14px 22px rgba(0, 0, 0, 0.28); transform: rotate(-2deg); }
+      .boot .boot-sign strong { display: block; font-size: 40px; line-height: 1.05; letter-spacing: 0.5px; text-shadow: 0 3px 0 #4a1d08; }
+      .boot .boot-sign small { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #ffe6b8; text-shadow: 0 2px 0 #4a1d08; }
+      .boot .boot-stage { position: relative; width: 200px; height: 300px; flex: none; }
+      .boot .boot-spring { position: absolute; left: 50%; bottom: 8px; width: 112px; height: 82px; margin-left: -56px; transform-origin: 50% 100%; animation: boot-spring 1.3s linear infinite; }
+      .boot .boot-fly { position: absolute; left: 50%; bottom: 79px; width: 112px; height: 116px; margin-left: -56px; animation: boot-fly 1.3s linear infinite; }
+      .boot .boot-body { position: relative; width: 100%; height: 100%; transform-origin: 50% 97%; animation: boot-squash 1.3s linear infinite; }
+      .boot .boot-body { display: block; }
+      .boot .boot-body > span { position: absolute; inset: 0; display: block; }
+      .boot .boot-body svg { position: absolute; inset: 0; display: block; }
+      .boot .boot-face-idle { animation: boot-idle 1.3s linear infinite; }
+      .boot .boot-face-wow { opacity: 0; animation: boot-wow 1.3s linear infinite; }
+      .boot .boot-face-happy { opacity: 0; animation: boot-happy 1.3s linear infinite; }
+      .boot .boot-shadow { position: absolute; left: 50%; bottom: 0; width: 120px; height: 16px; margin-left: -60px; border-radius: 50%; background: rgba(40, 20, 0, 0.38); animation: boot-shadow 1.3s linear infinite; }
+      .boot .boot-say { font-size: 18px; letter-spacing: 0.4px; color: #5a2d0c; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75); }
+      .boot .boot-links { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); font-size: 14px; text-shadow: 0 2px 0 #1b4d1b; }
       .boot .boot-links a { color: #fff; }
-      @keyframes boot { from { transform: translateY(8px) scale(1.08, 0.9); } to { transform: translateY(-22px); } }
-      @media (prefers-reduced-motion: reduce) { .boot i { animation: none; } }
+      .boot .boot-tips { position: relative; height: 44px; width: 100%; margin: 0; }
+      .boot .boot-tips span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1.25; color: #4a2a10; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 6px rgba(255, 255, 255, 0.6); opacity: 0; animation: boot-tip 12s infinite; }
+      .boot .boot-tips span:nth-child(2) { animation-delay: 3s; }
+      .boot .boot-tips span:nth-child(3) { animation-delay: 6s; }
+      .boot .boot-tips span:nth-child(4) { animation-delay: 9s; }
+      .boot p { margin: 0; }
+      @keyframes boot-fly { 0% { transform: translateY(-100px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55); } 46% { transform: translateY(0); animation-timing-function: ease-out; } 52% { transform: translateY(21px); animation-timing-function: ease-out; } 58% { transform: translateY(0); animation-timing-function: cubic-bezier(0.1, 0.5, 0.45, 1); } 100% { transform: translateY(-100px); } }
+      @keyframes boot-squash { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.95, 1.07); } 46% { transform: scale(0.9, 1.12); } 52% { transform: scale(1.3, 0.66); } 58% { transform: scale(0.92, 1.12); } 78% { transform: scale(1, 1); } }
+      @keyframes boot-spring { 0%, 46%, 60%, 100% { transform: scaleY(1); } 52% { transform: scaleY(0.7); } 54% { transform: scaleY(0.7); } 56% { transform: scaleY(1.08); } }
+      @keyframes boot-shadow { 0%, 100% { transform: scale(0.55); opacity: 0.16; } 46%, 58% { transform: scale(1.02); opacity: 0.4; } }
+      @keyframes boot-idle { 0%, 18% { opacity: 1; } 22%, 84% { opacity: 0; } 90%, 100% { opacity: 1; } }
+      @keyframes boot-wow { 0%, 18% { opacity: 0; } 22%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes boot-happy { 0%, 49% { opacity: 0; } 52%, 80% { opacity: 1; } 86%, 100% { opacity: 0; } }
+      @keyframes boot-tip { 0% { opacity: 0; transform: translateY(6px); } 4%, 22% { opacity: 1; transform: none; } 26%, 100% { opacity: 0; transform: translateY(-6px); } }
+      @keyframes boot-drift { to { transform: translateX(640px) scale(var(--s, 1)); } }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .boot *, .boot *::before, .boot *::after { animation: none !important; } .boot .boot-tips span:first-child { opacity: 1; } .boot .boot-fly { transform: translateY(-40px); } }
     </style>
-    <script type="module" crossorigin src="./assets/index-Di2lTNwL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-im-KgpCz.css">
+    <script type="module" crossorigin src="./assets/index-Ddtbq_aD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-6-lyd1.css">
   </head>
   <body>
     <div id="app">
-      <div class="boot">
-        <i aria-hidden="true"></i>
-        <strong>Chain Room</strong>
-        <p>Getting your bounce ready…</p>
+      <div class="boot" role="status" aria-live="polite">
+        <span class="boot-cloud c1" aria-hidden="true"></span>
+        <span class="boot-cloud c2" aria-hidden="true"></span>
+        <span class="boot-cloud c3" aria-hidden="true"></span>
+        <span class="boot-gear g1" aria-hidden="true"></span>
+        <span class="boot-gear g2" aria-hidden="true"></span>
+        <span class="boot-hills" aria-hidden="true"></span>
+        <div class="boot-sign"><strong>Chain Room</strong><small>A little bounce</small></div>
+        <div class="boot-stage" aria-hidden="true">
+          <span class="boot-shadow"></span>
+          <span class="boot-spring"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -16 68 50" width="112" height="82" aria-hidden="true"><defs><linearGradient id="sc4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB6D8"/><stop offset="0.5" stop-color="#FF5FA8"/><stop offset="1" stop-color="#C22572"/></linearGradient><linearGradient id="sb5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="0.55" stop-color="#EFAE2C"/><stop offset="1" stop-color="#A96A06"/></linearGradient></defs> <rect x="-26" y="22" width="52" height="11" rx="4.5" fill="url(#sb5)" stroke="#6B4000" stroke-width="2.2"/> <ellipse cx="0" cy="19.5" rx="19" ry="3.6" fill="none" stroke="#56657A" stroke-width="5"/><ellipse cx="0" cy="18.7" rx="19" ry="3.2" fill="none" stroke="#DDE8F5" stroke-width="2"/><ellipse cx="0" cy="14.5" rx="19" ry="3.6" fill="none" stroke="#56657A" stroke-width="5"/><ellipse cx="0" cy="13.7" rx="19" ry="3.2" fill="none" stroke="#DDE8F5" stroke-width="2"/><ellipse cx="0" cy="9.5" rx="19" ry="3.6" fill="none" stroke="#56657A" stroke-width="5"/><ellipse cx="0" cy="8.7" rx="19" ry="3.2" fill="none" stroke="#DDE8F5" stroke-width="2"/><ellipse cx="0" cy="4.5" rx="19" ry="3.6" fill="none" stroke="#56657A" stroke-width="5"/><ellipse cx="0" cy="3.7" rx="19" ry="3.2" fill="none" stroke="#DDE8F5" stroke-width="2"/> <g transform="translate(0 0)"> <rect x="-31" y="-9" width="62" height="13" rx="6.5" fill="url(#sc4)" stroke="#7E1248" stroke-width="2.4"/> <rect x="-24" y="-6.6" width="48" height="3" rx="1.5" fill="#fff" opacity=".6"/></g></svg></span>
+          <span class="boot-fly"><span class="boot-body"><span class="boot-face-idle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" width="112" height="116" aria-hidden="true"><defs><radialGradient id="bo1" cx="0.36" cy="0.28" r="0.82"><stop offset="0" stop-color="#FFC8B2"/><stop offset="0.28" stop-color="#FF7F6C"/><stop offset="0.66" stop-color="#EE3B58"/><stop offset="1" stop-color="#A30E38"/></radialGradient></defs> <path d="M60 26 V17" stroke="#6E0A28" stroke-width="6"/> <circle cx="60" cy="11" r="8" fill="none" stroke="#7A4300" stroke-width="8"/> <circle cx="60" cy="11" r="8" fill="none" stroke="#FFCB3D" stroke-width="4"/> <circle cx="60" cy="72" r="49" fill="url(#bo1)" stroke="#6E0A28" stroke-width="4.5"/> <path d="M25 95 C40 119 80 119 95 95" fill="none" stroke="#FF9383" stroke-width="5" stroke-linecap="round" opacity=".65"/> <ellipse cx="36" cy="42" rx="15" ry="8.5" transform="rotate(-38 36 42)" fill="#fff" opacity=".75"/> <circle cx="54" cy="31" r="3.4" fill="#fff" opacity=".85"/> <ellipse cx="26" cy="86" rx="8.5" ry="5.5" fill="#FF8FAE" opacity=".9"/> <ellipse cx="94" cy="86" rx="8.5" ry="5.5" fill="#FF8FAE" opacity=".9"/> <path d="M31 46 Q41 40 52 44" fill="none" stroke="#6E0A28" stroke-width="4" stroke-linecap="round"/> <path d="M68 44 Q79 40 89 46" fill="none" stroke="#6E0A28" stroke-width="4" stroke-linecap="round"/> <ellipse cx="43" cy="66" rx="13.5" ry="16" fill="#fff" stroke="#6E0A28" stroke-width="3"/> <ellipse cx="77" cy="66" rx="13.5" ry="16" fill="#fff" stroke="#6E0A28" stroke-width="3"/> <circle cx="46" cy="69" r="8.8" fill="#2A0F2E"/> <circle cx="74" cy="69" r="8.8" fill="#2A0F2E"/> <circle cx="49.5" cy="65" r="3.5" fill="#fff"/> <circle cx="77.5" cy="65" r="3.5" fill="#fff"/> <circle cx="43" cy="73" r="1.7" fill="#fff"/> <circle cx="71" cy="73" r="1.7" fill="#fff"/> <path d="M47 89 Q60 103 73 89 Q60 95 47 89Z" fill="#6E0A28" stroke="#6E0A28" stroke-width="3.5" stroke-linejoin="round"/></svg></span><span class="boot-face-wow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" width="112" height="116" aria-hidden="true"><defs><radialGradient id="bo2" cx="0.36" cy="0.28" r="0.82"><stop offset="0" stop-color="#FFC8B2"/><stop offset="0.28" stop-color="#FF7F6C"/><stop offset="0.66" stop-color="#EE3B58"/><stop offset="1" stop-color="#A30E38"/></radialGradient></defs> <path d="M60 26 V17" stroke="#6E0A28" stroke-width="6"/> <circle cx="60" cy="11" r="8" fill="none" stroke="#7A4300" stroke-width="8"/> <circle cx="60" cy="11" r="8" fill="none" stroke="#FFCB3D" stroke-width="4"/> <circle cx="60" cy="72" r="49" fill="url(#bo2)" stroke="#6E0A28" stroke-width="4.5"/> <path d="M25 95 C40 119 80 119 95 95" fill="none" stroke="#FF9383" stroke-width="5" stroke-linecap="round" opacity=".65"/> <ellipse cx="36" cy="42" rx="15" ry="8.5" transform="rotate(-38 36 42)" fill="#fff" opacity=".75"/> <circle cx="54" cy="31" r="3.4" fill="#fff" opacity=".85"/> <ellipse cx="26" cy="86" rx="8.5" ry="5.5" fill="#FF8FAE" opacity=".9"/> <ellipse cx="94" cy="86" rx="8.5" ry="5.5" fill="#FF8FAE" opacity=".9"/> <path d="M31 40 Q41 40 52 37" fill="none" stroke="#6E0A28" stroke-width="4" stroke-linecap="round"/> <path d="M68 37 Q79 40 89 40" fill="none" stroke="#6E0A28" stroke-width="4" stroke-linecap="round"/> <ellipse cx="43" cy="66" rx="13.5" ry="16" fill="#fff" stroke="#6E0A28" stroke-width="3"/> <ellipse cx="77" cy="66" rx="13.5" ry="16" fill="#fff" stroke="#6E0A28" stroke-width="3"/> <circle cx="46" cy="67" r="6.4" fill="#2A0F2E"/> <circle cx="74" cy="67" r="6.4" fill="#2A0F2E"/> <circle cx="49.5" cy="63" r="3.5" fill="#fff"/> <circle cx="77.5" cy="63" r="3.5" fill="#fff"/> <circle cx="43" cy="71" r="1.7" fill="#fff"/> <circle cx="71" cy="71" r="1.7" fill="#fff"/> <ellipse cx="60" cy="96" rx="8" ry="10" fill="#6E0A28"/><ellipse cx="60" cy="101" rx="4.5" ry="3.4" fill="#FF7D96"/></svg></span><span class="boot-face-happy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" width="112" height="116" aria-hidden="true"><defs><radialGradient id="bo3" cx="0.36" cy="0.28" r="0.82"><stop offset="0" stop-color="#FFC8B2"/><stop offset="0.28" stop-color="#FF7F6C"/><stop offset="0.66" stop-color="#EE3B58"/><stop offset="1" stop-color="#A30E38"/></radialGradient></defs> <path d="M60 26 V17" stroke="#6E0A28" stroke-width="6"/> <circle cx="60" cy="11" r="8" fill="none" stroke="#7A4300" stroke-width="8"/> <circle cx="60" cy="11" r="8" fill="none" stroke="#FFCB3D" stroke-width="4"/> <circle cx="60" cy="72" r="49" fill="url(#bo3)" stroke="#6E0A28" stroke-width="4.5"/> <path d="M25 95 C40 119 80 119 95 95" fill="none" stroke="#FF9383" stroke-width="5" stroke-linecap="round" opacity=".65"/> <ellipse cx="36" cy="42" rx="15" ry="8.5" transform="rotate(-38 36 42)" fill="#fff" opacity=".75"/> <circle cx="54" cy="31" r="3.4" fill="#fff" opacity=".85"/> <ellipse cx="26" cy="86" rx="8.5" ry="5.5" fill="#FF8FAE" opacity=".9"/> <ellipse cx="94" cy="86" rx="8.5" ry="5.5" fill="#FF8FAE" opacity=".9"/> <path d="M31 69 Q43 52 55 69" fill="none" stroke="#2A0F2E" stroke-width="6.5" stroke-linecap="round"/> <path d="M65 69 Q77 52 89 69" fill="none" stroke="#2A0F2E" stroke-width="6.5" stroke-linecap="round"/> <path d="M41 83 Q60 116 79 83 Z" fill="#6E0A28" stroke="#6E0A28" stroke-width="4" stroke-linejoin="round"/> <path d="M50 97 Q60 89 70 97 Q60 106 50 97Z" fill="#FF7D96"/></svg></span></span></span>
+        </div>
+        <p class="boot-say">Getting your bounce ready…</p>
+        <p class="boot-tips" aria-hidden="true">
+          <span>Keep the ball in the box for 3 seconds to win.</span>
+          <span>Stuck? The hint lights up where the first gadget goes.</span>
+          <span>Fewer gadgets and a quicker win earn 3 stars.</span>
+          <span>Every workshop has its own gadgets, scenery and music.</span>
+        </p>
         <p class="boot-links"><a href="./about.html">About</a> · <a href="./privacy.html">Privacy</a></p>
       </div>
     </div>

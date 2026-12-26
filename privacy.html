@@ -62,10 +62,10 @@ th{background:#fbe0ac}
 
 
 <h1>Privacy policy</h1>
-<p class="updated">Last updated 21 December 2026</p>
+<p class="updated">Last updated 27 December 2026</p>
 <p class="lead">Plain words about what Chain Room does with your information.</p>
 
-<div class="short"><h2>The short version</h2><ul><li>You can play Chain Room without an account. As a guest, your progress stays on your device.</li><li>If you sign in with Google, we store your progress, settings and best runs in Google's cloud database (Firebase) so you can continue on another device.</li><li>If you tap Send to the leaderboard on the Puzzle of the Day, your display name, score, time and the gadgets you placed go on a public leaderboard that anyone can read. Nothing is sent unless you tap it.</li><li>We do not sell your personal information.</li><li>We do not use analytics or tracking of our own.</li><li>Ads come from Google, and only after you say yes. You can turn them off in Settings at any time.</li><li>You can ask us to delete your account at any time: see <a href="./delete-account.html">Delete your account or data</a>.</li></ul></div>
+<div class="short"><h2>The short version</h2><ul><li>You can play Chain Room without an account. As a guest, your progress stays on your device.</li><li>If you sign in with Google, we store your progress, settings and best runs in Google's cloud database (Firebase) so you can continue on another device.</li><li>If you tap Send to the leaderboard on the Puzzle of the Day, your display name, score, time and the gadgets you placed go on a public leaderboard that anyone can read. Nothing is sent unless you tap it.</li><li>Friends is optional and stays off until you tap Turn on Friends. Then your display name, total stars, rooms cleared, best result in each room and a friend code are stored in Google's cloud database and shown to signed-in players who have your friend code. There is no chat. You can turn it off, and delete all of it, in the game.</li><li>We do not sell your personal information.</li><li>We do not use analytics or tracking of our own.</li><li>Ads come from Google, and only after you say yes. You can turn them off in Settings at any time.</li><li>You can ask us to delete your account at any time: see <a href="./delete-account.html">Delete your account or data</a>.</li></ul></div>
 
 <h2>1. Who we are</h2>
 <p>Chain Room is run by <b>PandaPath</b> ("we", "us"). You can reach us at <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a>.</p>
@@ -79,10 +79,12 @@ th{background:#fbe0ac}
 <ul>
 <li><b>Your sign-in record</b> at Google Firebase Authentication: an account ID, and the email address and name from your Google account, and when the account was created.</li>
 <li><b>Your cloud save</b> in Google's Cloud Firestore database, in one document that only your account can read or change: your best finished run of each room (the level, how many gadgets you used, stars, time, the recorded replay and whether a hint example was used), your game settings and the display name you chose in the game.</li>
+<li><b>Your Friends data</b>, only if you turn Friends on (see "Friends (optional)" below).</li>
 </ul>
 <h3>Why, and on what basis</h3>
 <ul>
 <li>To give you the sign-in and the backup you asked for, so your progress follows you to another device. In the EU and UK the basis is performing our agreement with you.</li>
+<li>To run Friends for you, only after you turn it on. The basis is your choice to turn it on, and performing our agreement with you.</li>
 </ul>
 <h3>The Puzzle of the Day leaderboard (public)</h3>
 <p>Playing the Puzzle of the Day, keeping your daily streak and using its hint need no account, and your streak is kept in your save. Only if you sign in and tap the <b>Send to the leaderboard</b> button on the result screen, we store one entry for that day in Google's Cloud Firestore database: your display name, your score, how many gadgets you used, your solving time, the arena height you played at, the gadgets you placed with their positions, and the date. Your account ID is part of the entry's address.</p>
@@ -91,6 +93,26 @@ th{background:#fbe0ac}
 <li><b>It is final.</b> One entry per player per day. You cannot change or delete it in the game. To have your entries removed, write to <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a> with the subject <b>Remove my leaderboard entries</b>, from the email address of your account, and we delete them within 30 days.</li>
 <li>Pick a display name you are happy to show to everybody. A run that used the hint is never sent.</li>
 <li>The basis is your request to take part in the leaderboard (you tap Send to the leaderboard), and our legitimate interest in running a fair daily board.</li>
+</ul>
+<h3>Friends (optional)</h3>
+<p>Friends is off until you tap <b>Turn on Friends</b> in the Friends screen. It needs a signed-in account, because a friendship has to belong to somebody. Guests can still play everything and use challenge links and codes. There is <b>no chat</b> and no free text between players: other players see only the numbers listed here and your display name.</p>
+<p>Once you turn Friends on, we store in Google's Cloud Firestore database:</p>
+<ul>
+<li><b>Your friends profile:</b> your display name, your total stars, the number of rooms you have cleared, your best stars, gadgets and time in each room you have cleared, and your friend code. It is updated when you finish a room.</li>
+<li><b>Your friend code:</b> six letters and numbers that let another signed-in player find your profile.</li>
+<li><b>Friendships and requests:</b> one small record for each, naming the two accounts (by account ID, not by name or email), who sent the request, whether it was accepted, and the dates.</li>
+</ul>
+<ul>
+<li><b>Who can see your profile:</b> any signed-in player who has your friend code, or who already has a friendship or a request with you, can look up your profile and see the details above. They do not need your approval first, so share your code, or a friend link (it contains only the code), only with people you are happy to show it to. Players who are not signed in cannot read it, and nobody can list or search all profiles.</li>
+<li><b>Your friends</b> see you on their friends board and in the room-by-room comparison. Your email address, replays and settings are never part of your profile.</li>
+<li><b>The numbers are not checked.</b> They come from your own device and nothing replays them, so a changed game could show made-up numbers. Treat the friends board as a game between people who know each other, not as a ranked ladder. Display names are checked on your device against a short word list, which a changed game could skip.</li>
+</ul>
+<p><b>How to stop or limit it:</b></p>
+<ul>
+<li><b>Turn off Friends and delete my friends data</b> in the Friends screen deletes your friends profile, your friend code and all your friendships and requests.</li>
+<li><b>Get a new code</b> gives you a new friend code. People who only had your old code can no longer send you requests. It does not hide your profile from people who already have a friendship or a request with you: remove them in the Friends screen, or turn Friends off.</li>
+<li><b>Delete my cloud save</b> also deletes your Friends data.</li>
+<li>If you see a bad display name, write to <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a> with the name and we will remove that profile.</li>
 </ul>
 <p>We do not run a server of our own for accounts. Google, as our provider, may keep ordinary technical logs for security and to run its services. We do not check your runs on a server, so the stars in your cloud save are the ones your game reported.</p>
 
@@ -117,7 +139,7 @@ th{background:#fbe0ac}
 
 <h2>7. Who else handles data</h2>
 <ul>
-<li><b>Google (Firebase Authentication and Cloud Firestore)</b>: sign-in and storing your cloud save.</li>
+<li><b>Google (Firebase Authentication and Cloud Firestore)</b>: sign-in, storing your cloud save and, if you turn Friends on, your Friends data.</li>
 <li><b>Our hosting provider</b>: it serves the game's files and, like any web host, may keep ordinary technical logs such as IP address and time.</li>
 <li><b>Google AdSense and AdMob</b>: advertising, as described in section 5.</li>
 <li><b>The app stores</b> (Apple App Store, Google Play): they tell us about downloads under their own policies.</li>
@@ -127,7 +149,7 @@ th{background:#fbe0ac}
 <h2>8. How long we keep data</h2>
 <ul>
 <li><b>On your device:</b> until you remove it.</li>
-<li><b>Cloud save:</b> until you delete it in the game (Delete my cloud save) or ask us to delete your account. Backups at Google may hold a copy for a short time more, until they expire.</li><li><b>Sign-in record:</b> until you ask us to delete your account.</li>
+<li><b>Cloud save:</b> until you delete it in the game (Delete my cloud save) or ask us to delete your account. Backups at Google may hold a copy for a short time more, until they expire.</li><li><b>Friends data</b> (profile, friend code, friendships and requests): until you tap Turn off Friends or Delete my cloud save, or ask us to delete your account. Uninstalling the app does not remove it. Backups at Google may hold a copy for a short time more, until they expire.</li><li><b>Sign-in record:</b> until you ask us to delete your account.</li>
 <li><b>Technical logs:</b> only as long as needed for security and to fix problems.</li>
 </ul>
 
@@ -140,7 +162,7 @@ th{background:#fbe0ac}
 <p>Chain Room is for a general audience and is not directed to children under 13 (or under the age set by local law, which is 16 in parts of the EU). You do not need an account to play, and we do not knowingly collect personal information from children. If you believe a child has given us personal information, write to <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a> and we will delete it.</p>
 
 <h2>11. Security</h2>
-<p>We use encrypted connections (HTTPS), and the database rules let only you read, change or delete your own cloud save. No system is perfectly secure, so please use a strong password with your Google account.</p>
+<p>We use encrypted connections (HTTPS), and the database rules let only you read, change or delete your own cloud save. The one exception is your Friends profile: only you can write or delete it, but signed-in players who have your friend code can read it, as described in section 3. No system is perfectly secure, so please use a strong password with your Google account.</p>
 
 <h2>12. Changes</h2>
 <p>If we change this policy in a way that matters, we will update the date above and, where the law requires it, tell you in the game before the change applies.</p>

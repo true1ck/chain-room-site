@@ -17,6 +17,9 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>Chain Room: Free Physics Puzzle Game</title>
     <link rel="canonical" href="https://chainroom.pandapath.in/" />
+    <!-- The home screen painting is the largest thing on the first screen. Fetch it at once
+         instead of waiting for the game script to ask for it. -->
+    <link rel="preload" as="image" href="./assets/home-bg-CGCyEQOo.webp" fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Chain Room" />
     <meta property="og:title" content="Chain Room: Free Physics Puzzle Game" />

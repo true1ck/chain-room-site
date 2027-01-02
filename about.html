@@ -11,6 +11,11 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
+.shot{display:block;width:100%;height:auto;margin:18px 0;border-radius:18px;border:4px solid #cf803d;background:#4e2509}
+.gadget{display:flex;gap:18px;align-items:flex-start;margin-top:22px}
+.gadget h2{margin-top:0}
+.gadget-art{flex:none;display:grid;place-items:center;width:104px;min-height:104px;border-radius:20px;background:#fbe0ac;border:3px solid #cf803d}
+@media(max-width:560px){.gadget{gap:12px}.gadget-art{width:76px;min-height:76px}.gadget-art svg{width:62px;height:auto;max-height:66px}}
 :root{--ink:#4a2208;--ink-soft:#8a4a14;--cream:#fff4da;--cream-2:#fbe0ac;--display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:#4fa83a}

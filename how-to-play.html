@@ -11,6 +11,11 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
+.shot{display:block;width:100%;height:auto;margin:18px 0;border-radius:18px;border:4px solid #cf803d;background:#4e2509}
+.gadget{display:flex;gap:18px;align-items:flex-start;margin-top:22px}
+.gadget h2{margin-top:0}
+.gadget-art{flex:none;display:grid;place-items:center;width:104px;min-height:104px;border-radius:20px;background:#fbe0ac;border:3px solid #cf803d}
+@media(max-width:560px){.gadget{gap:12px}.gadget-art{width:76px;min-height:76px}.gadget-art svg{width:62px;height:auto;max-height:66px}}
 :root{--ink:#4a2208;--ink-soft:#8a4a14;--cream:#fff4da;--cream-2:#fbe0ac;--display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:#4fa83a}
@@ -64,6 +69,7 @@ th{background:#fbe0ac}
 <h1>How to play Chain Room</h1>
 <p class="lead">A ball drops from one spot in a room, and a glowing box sits somewhere else.</p>
 <p>You place a few gadgets, press drop, and watch. You win when the ball goes into the box and stays there for three seconds.</p>
+<img class="shot" src="./guide-turn.webp" width="1480" height="556" alt="Room 1 in three moments: the empty room, a ramp placed under the ball, and the ball resting in the box.">
 
 <h2>A turn, step by step</h2>
 <ol>
@@ -83,13 +89,14 @@ th{background:#fbe0ac}
 <h2>What is in a room</h2>
 <ul>
 <li><b>Walls</b> bounce the ball, so you can bank a shot off them.</li>
-<li><b>Portals:</b> the ball enters one and leaves the other at the same speed.</li>
+<li><b>Portals:</b> the ball enters one and leaves the other moving the same way at the same speed.</li>
 <li><b>Moving ledges</b> slide back and forth on a steady rhythm.</li>
 <li><b>Spikes</b> end the run.</li>
 <li><b>Wind</b> pushes the ball steadily while it is inside the patch.</li>
 <li><b>Cloud ledges</b> let the ball rise through from below, then catch it on the way down.</li>
 <li><b>Crumbling ledges</b> hold the ball for a moment, then break.</li>
 <li><b>A button and door:</b> touch the button with the ball and the door opens and stays open.</li>
+<li><b>Rubber walls</b> send the ball back as fast as it arrived.</li>
 </ul>
 <h2>Keep reading</h2>
 <ul>

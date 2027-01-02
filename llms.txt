@@ -1,0 +1,12 @@
+# Chain Room
+
+> A free physics puzzle game by PandaPath. A ball drops in a small room; you place gadgets so it bounces into a box and stays there for three seconds. It plays in the browser.
+
+## Pages
+
+- [Play](https://chainroom.pandapath.in/): the game itself
+- [About Chain Room](https://chainroom.pandapath.in/about.html): what the game is and common questions
+- [How to play](https://chainroom.pandapath.in/how-to-play.html): rules, stars, hints and what is in a room
+- [Gadgets](https://chainroom.pandapath.in/gadgets.html): what each gadget does
+- [Level tips](https://chainroom.pandapath.in/tips.html): habits that help with a hard room
+- [Privacy policy](https://chainroom.pandapath.in/privacy.html): what the game does with your information

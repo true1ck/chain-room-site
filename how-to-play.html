@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How to play · Chain Room</title>
+<meta name="description" content="How to play Chain Room: place gadgets, drop the ball, and keep it in the box for three seconds. Stars, hints and everything you find in a room.">
+<meta name="theme-color" content="#a55e28">
+
+<link rel="canonical" href="https://chainroom.pandapath.in/how-to-play.html">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{--ink:#4a2208;--ink-soft:#8a4a14;--cream:#fff4da;--cream-2:#fbe0ac;--display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#4fa83a}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.6 "Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:linear-gradient(#2f9ff0,#8bd6ff 380px,#82cb53 380.2px,#4fa83a) fixed}
+a{color:#5b2fcf}
+a:focus-visible,summary:focus-visible{outline:3px solid #ff9a1f;outline-offset:2px}
+header.bar{background:repeating-linear-gradient(90deg,#9c5b2b 0 58px,#5a2e12 58px 61px,#8e5025 61px 119px,#5a2e12 119px 122px);border-bottom:5px solid #4e2509;box-shadow:0 4px 0 rgba(30,12,0,.25)}
+.bar-in{display:flex;align-items:center;gap:12px;max-width:820px;margin:0 auto;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff4da;text-decoration:none;font:400 26px/1 var(--display);text-shadow:0 2px 0 #4e2509}
+.brand img{width:42px;height:42px;border-radius:12px;border:3px solid #fff4da;background:#fff4da}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 14px}
+nav a{color:#fff4da;font-weight:700;text-decoration:none;padding:6px 2px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-bottom-color:#ffcf5a}
+main{max-width:820px;margin:22px auto 0;padding:0 14px}
+.draft{margin:0 0 16px;padding:12px 16px;color:#fff;background:#b3261e;border:3px solid #6e0a28;border-radius:14px;font-weight:800}
+.card{overflow-wrap:anywhere;padding:26px clamp(18px,4vw,36px) 30px;background:var(--cream);border:5px solid #cf803d;border-radius:26px;box-shadow:0 6px 0 #8e5025,0 14px 24px rgba(20,40,70,.28)}
+h1{margin:0 0 6px;font:400 clamp(30px,6vw,42px)/1.1 var(--display);color:#fff;text-align:center;padding:10px 18px 12px;background:linear-gradient(#b48dff,#6f40df);border:3px solid #3e2095;border-radius:22px;box-shadow:0 4px 0 #3e2095,inset 0 2px 0 rgba(255,255,255,.45);text-shadow:0 2px 0 #3e2095}
+.lead{margin:14px 0 4px;font-size:19px;text-align:center;font-weight:700;color:var(--ink-soft)}
+.updated{margin:0 0 6px;text-align:center;font-size:14px;color:var(--ink-soft)}
+h2{margin:30px 0 8px;font:400 26px/1.2 var(--display);color:var(--ink);letter-spacing:.2px}
+h3{margin:18px 0 4px;font-size:18px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:24px}
+li{margin:4px 0}
+.short{margin:18px 0 0;padding:14px 18px;background:#fff;border:3px solid #eec27a;border-radius:18px}
+.short h2{margin-top:0;font-size:22px}
+.gadgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0;padding:0;list-style:none}
+.gadgets li{margin:0;padding:12px 14px;background:#fff;border:3px solid #eec27a;border-radius:16px}
+.gadgets b{display:block;font:400 21px/1.2 var(--display)}
+details{margin:8px 0;padding:10px 14px;background:#fff;border:3px solid #eec27a;border-radius:14px}
+summary{cursor:pointer;font-weight:800}
+.play{display:block;width:max-content;max-width:100%;margin:22px auto 4px;padding:12px 38px 14px;color:#fff;text-decoration:none;text-align:center;font:400 30px/1.1 var(--display);text-shadow:0 2px 0 #1f6a10;background:linear-gradient(#a6ee5a,#3fae1f);border:4px solid #1f6a10;border-radius:999px;box-shadow:0 5px 0 #1f6a10,inset 0 2px 0 rgba(255,255,255,.5)}
+footer{overflow-wrap:anywhere;margin-top:34px;color:#fff4da;text-align:center;font-size:15px;background:repeating-linear-gradient(90deg,#9c5b2b 0 58px,#5a2e12 58px 61px,#8e5025 61px 119px,#5a2e12 119px 122px);border-top:5px solid #4e2509;box-shadow:inset 0 4px 0 rgba(30,12,0,.25)}
+.foot-in{max-width:820px;margin:0 auto;padding:16px 16px 30px;text-shadow:0 1px 0 #4e2509}
+footer a{color:#fff4da;font-weight:700}
+footer p{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border:2px solid #eec27a;background:#fff}
+th{background:#fbe0ac}
+@media(max-width:560px){body{font-size:16px}.bar-in{flex-wrap:wrap}nav{margin-left:0;width:100%}table,thead,tbody,tr,th,td{display:block}thead{position:absolute;left:-9999px}tr{margin:0 0 10px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+<a class="brand" href="./"><img src="./icon-192.png" alt="" width="42" height="42"><span>Chain Room</span></a>
+<nav aria-label="Pages"><a href="./">Play</a><a href="./about.html">About</a><a href="./how-to-play.html" aria-current="page">Guide</a><a href="./privacy.html">Privacy</a><a href="./delete-account.html">Delete account</a></nav>
+</div></header>
+<main><div class="card">
+
+
+<h1>How to play Chain Room</h1>
+<p class="lead">A ball drops from one spot in a room, and a glowing box sits somewhere else.</p>
+<p>You place a few gadgets, press drop, and watch. You win when the ball goes into the box and stays there for three seconds.</p>
+
+<h2>A turn, step by step</h2>
+<ol>
+<li><b>Read the room.</b> Find where the ball starts and where the box is. Notice which is higher, and what stands between them.</li>
+<li><b>Check your tray.</b> It holds only the gadgets this room gives you. Some rooms include one you do not need.</li>
+<li><b>Place a gadget.</b> Tap or drag it into the room. Tap a placed gadget to flip or remove it.</li>
+<li><b>Drop the ball.</b> Let the whole run play out before you change anything, so you can see where it really goes wrong.</li>
+<li><b>Adjust and try again.</b> Small moves matter. Shift one gadget at a time.</li>
+</ol>
+
+<h2>Stars</h2>
+<p>Finishing a room earns two stars. You earn the third by using no more gadgets than the room's target. Some rooms also ask you to finish within a time limit.</p>
+
+<h2>Hints</h2>
+<p>The hint gives a short tip and shows where the gadgets can go. It is free in the first five rooms. After that, the game may ask you to watch three short videos for a room's hint. If no video can be shown, the hint is free.</p>
+
+<h2>What is in a room</h2>
+<ul>
+<li><b>Walls</b> bounce the ball, so you can bank a shot off them.</li>
+<li><b>Portals:</b> the ball enters one and leaves the other at the same speed.</li>
+<li><b>Moving ledges</b> slide back and forth on a steady rhythm.</li>
+<li><b>Spikes</b> end the run.</li>
+<li><b>Wind</b> pushes the ball steadily while it is inside the patch.</li>
+<li><b>Cloud ledges</b> let the ball rise through from below, then catch it on the way down.</li>
+<li><b>Crumbling ledges</b> hold the ball for a moment, then break.</li>
+<li><b>A button and door:</b> touch the button with the ball and the door opens and stays open.</li>
+</ul>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="./how-to-play.html">How to play</a></li>
+<li><a href="./gadgets.html">What each gadget does</a></li>
+<li><a href="./tips.html">Stuck on a room? Eight habits that help</a></li>
+</ul>
+<a class="play" href="./">Play now</a>
+
+</div></main>
+<footer><div class="foot-in">
+<p><a href="./">Play</a> · <a href="./about.html">About</a> · <a href="./how-to-play.html">How to play</a> · <a href="./gadgets.html">Gadgets</a> · <a href="./tips.html">Level tips</a> · <a href="./privacy.html">Privacy policy</a> · <a href="./delete-account.html">Delete your account or data</a></p>
+<p>Chain Room is run by PandaPath. Questions: <a href="mailto:contactpanda@pandapath.in">contactpanda@pandapath.in</a>.</p>
+</div></footer>
+</body>
+</html>
